@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.ecommerce.product.proto";
+
+service ProductService {
+  rpc CreateProduct (CreateProductRequest) returns (ProductResponse);
+  rpc GetProduct (GetProductRequest) returns (ProductResponse);
+  rpc ListProducts (ListProductRequest) returns (PaginatedProductResponse);
+}
+
+message CreateProductRequest {
+  string name = 1;
+  double price = 2;
+}
+
+message GetProductRequest {
+  int64 id = 1;
+}
+
+message ListProductRequest {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message ProductResponse {
+  int64 id = 1;
+  string name = 2;
+  double price = 3;
+}
+
+message PaginatedProductResponse {
+  repeated ProductResponse content = 1;
+  int32 page = 2;
+  int32 size = 3;
+  int64 totalElements = 4;
+  int32 totalPages = 5;
+}
